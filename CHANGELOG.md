@@ -1,5 +1,9 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[2.32.0] - 09 December, 2026
+
+- Added: "Featured image file type" is listed with the other Pro tasks on the Featured Image tab #1264
+
 [2.31.0] - 12 November, 2026
 
 - Added: MCP abilities (WordPress Abilities API) to read and update checklist settings and tasks, manage custom tasks and complete manual tasks on posts, with the same permissions as wp-admin #1255
