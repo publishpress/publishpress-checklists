@@ -53,6 +53,13 @@ $static = [
         'max'      => '',
     ],
     [
+        'id'       => 'featured_image_file_type',
+        'type'     => 'multiple',
+        'support'  => 'thumbnail',
+        'group'    => 'featured_image',
+        'label'    => __('Featured image file type', 'publishpress-checklists'),
+    ],
+    [
         'id'       => 'heading_in_hierarchy',
         'type'     => 'simple',
         'support'  => 'editor',
