@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-16T15:09:09+00:00\n"
-"PO-Revision-Date: 2026-11-12 14:34+0000\n"
+"PO-Revision-Date: 2026-12-09 14:41+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress-checklists\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
@@ -1570,123 +1570,127 @@ msgid "Featured image width"
 msgstr "アイキャッチ画像の幅"
 
 #: modules/checklists/pro-requirements.php:60
+msgid "Featured image file type"
+msgstr "アイキャッチ画像のファイル形式"
+
+#: modules/checklists/pro-requirements.php:67
 msgid "H1, H2, H3 etc tags are used in logical order"
 msgstr "H1、H2、H3 などのタグは論理的な順序で使用されます"
 
-#: modules/checklists/pro-requirements.php:69
+#: modules/checklists/pro-requirements.php:76
 msgid "Number of images in content"
 msgstr "コンテンツ内の画像の数"
 
-#: modules/checklists/pro-requirements.php:78
+#: modules/checklists/pro-requirements.php:85
 msgid "Number of characters in image captions"
 msgstr "画像キャプション内の文字数"
 
-#: modules/checklists/pro-requirements.php:87
+#: modules/checklists/pro-requirements.php:94
 msgid "Number of audio items in content"
 msgstr "コンテンツ内の音声アイテムの数"
 
-#: modules/checklists/pro-requirements.php:96
+#: modules/checklists/pro-requirements.php:103
 msgid "Number of video items in content"
 msgstr "コンテンツ内のビデオアイテムの数"
 
-#: modules/checklists/pro-requirements.php:105
+#: modules/checklists/pro-requirements.php:112
 msgid "Approved by role"
 msgstr "役割によって承認されました"
 
-#: modules/checklists/pro-requirements.php:112
+#: modules/checklists/pro-requirements.php:119
 msgid "Approved by specific user"
 msgstr "特定のユーザーによって承認されました"
 
-#: modules/checklists/pro-requirements.php:119
+#: modules/checklists/pro-requirements.php:126
 msgid "Avoid heading tags in content"
 msgstr "コンテンツ内での見出しタグの使用を避ける"
 
-#: modules/checklists/pro-requirements.php:126
+#: modules/checklists/pro-requirements.php:133
 msgid "Prohibited words"
 msgstr "禁止された単語"
 
-#: modules/checklists/pro-requirements.php:133
+#: modules/checklists/pro-requirements.php:140
 msgid "Required words"
 msgstr "必要な単語"
 
-#: modules/checklists/pro-requirements.php:140
+#: modules/checklists/pro-requirements.php:147
 msgid "Publish time should be at a specific time"
 msgstr "公開時間は特定の時間である必要があります"
 
-#: modules/checklists/pro-requirements.php:148
+#: modules/checklists/pro-requirements.php:155
 msgid "Publish time should be in the future"
 msgstr "公開時間は未来である必要があります"
 
-#: modules/checklists/pro-requirements.php:156
+#: modules/checklists/pro-requirements.php:163
 msgid "Rank Math SEO Score"
 msgstr "Rank Math SEOスコア"
 
-#: modules/checklists/pro-requirements.php:165
+#: modules/checklists/pro-requirements.php:172
 msgid "Only one H1 tag in content"
 msgstr "コンテンツ内にH1タグは1つのみ"
 
-#: modules/checklists/pro-requirements.php:172
+#: modules/checklists/pro-requirements.php:179
 msgid "Tables have a header row"
 msgstr "テーブルにはヘッダー行があります"
 
-#: modules/checklists/pro-requirements.php:179
+#: modules/checklists/pro-requirements.php:186
 msgid "Check the \"Allow backorders?\" box"
 msgstr "「バックオーダーを許可しますか？」ボックスをチェック"
 
-#: modules/checklists/pro-requirements.php:187
+#: modules/checklists/pro-requirements.php:194
 msgid "Select some products for \"Cross-sells\""
 msgstr "\"クロスセル\"のためのいくつかの製品を選択してください"
 
-#: modules/checklists/pro-requirements.php:195
+#: modules/checklists/pro-requirements.php:202
 msgid "Discount for the \"Sale price\""
 msgstr "\"セール価格\"の割引"
 
-#: modules/checklists/pro-requirements.php:203
+#: modules/checklists/pro-requirements.php:210
 msgid "Check the \"Downloadable\" box"
 msgstr "\"ダウンロード可能\"ボックスをチェックしてください"
 
-#: modules/checklists/pro-requirements.php:211
+#: modules/checklists/pro-requirements.php:218
 msgid "Product image"
 msgstr "製品画像"
 
-#: modules/checklists/pro-requirements.php:219
+#: modules/checklists/pro-requirements.php:226
 msgid "Check the \"Manage stock?\" box"
 msgstr "\"在庫管理しますか？\"ボックスをチェックしてください"
 
-#: modules/checklists/pro-requirements.php:227
+#: modules/checklists/pro-requirements.php:234
 msgid "Enter a \"Regular price\""
 msgstr "\"通常価格\"を入力してください"
 
-#: modules/checklists/pro-requirements.php:235
+#: modules/checklists/pro-requirements.php:242
 msgid "Enter a \"Sale price\""
 msgstr "\"セール価格\"を入力してください"
 
-#: modules/checklists/pro-requirements.php:243
+#: modules/checklists/pro-requirements.php:250
 msgid "Schedule the \"Sale price\""
 msgstr "\"セール価格\"をスケジュールしてください"
 
-#: modules/checklists/pro-requirements.php:251
+#: modules/checklists/pro-requirements.php:258
 msgid "Enter a \"SKU\""
 msgstr "\"SKU\"を入力してください"
 
-#: modules/checklists/pro-requirements.php:259
+#: modules/checklists/pro-requirements.php:266
 msgid "Check the \"Sold individually\" box"
 msgstr "\"個別販売\"ボックスをチェックしてください"
 
-#: modules/checklists/pro-requirements.php:267
+#: modules/checklists/pro-requirements.php:274
 msgid "Select some products for \"Upsells\""
 msgstr "\"アップセル\"のためのいくつかの製品を選択してください"
 
-#: modules/checklists/pro-requirements.php:275
+#: modules/checklists/pro-requirements.php:282
 msgid "Check the \"Virtual\" box"
 msgstr "\"バーチャル\"ボックスをチェックしてください"
 
-#: modules/checklists/pro-requirements.php:306
+#: modules/checklists/pro-requirements.php:313
 #, php-format
 msgid "Number of Characters in %s field"
 msgstr "%sフィールドの文字数"
 
-#: modules/checklists/pro-requirements.php:319
+#: modules/checklists/pro-requirements.php:326
 #, php-format
 msgid "%s is filled"
 msgstr "%sは入力済みです"

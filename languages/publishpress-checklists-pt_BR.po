@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-08-10T15:21:41+00:00\n"
-"PO-Revision-Date: 2026-11-12 14:36+0000\n"
+"PO-Revision-Date: 2026-12-09 14:41+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress-checklists\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
@@ -142,10 +142,10 @@ msgid ""
 "publishing settings, appearance, per-post task states and active "
 "Pro/integration modules. Feature discovery grants no additional permissions."
 msgstr ""
-"Descubra a configuração nativa da checklist, tarefas personalizadas e "
-"OpenAI, configurações de publicação, aparência, estados de tarefa por post "
-"e módulos Pro/integrados ativos. A descoberta de recursos não concede "
-"permissões adicionais."
+"Detecte a configuração nativa da lista de verificação, tarefas "
+"personalizadas e da OpenAI, configurações de publicação, aparência, status "
+"das tarefas por post e módulos ativos Pro/integração. A detecção de "
+"recursos não concede permissões adicionais."
 
 #: core/Mcp/Catalog.php:39
 msgid "Discover checklist post types"
@@ -223,7 +223,7 @@ msgstr "Escolha um tipo de post suportado."
 
 #: core/Mcp/Catalog.php:194
 msgid "Choose a requirement from this post type's discovery."
-msgstr "Escolha um requisito da descoberta deste tipo de post."
+msgstr "Escolha um requisito da lista de detecção deste tipo de post."
 
 #: core/Mcp/Catalog.php:202
 msgid "Native taxonomy tokens from get-requirement-choices; do not invent names."
@@ -255,7 +255,7 @@ msgstr ""
 
 #: core/Mcp/Registry.php:68
 msgid "Use the exact field types returned by discovery."
-msgstr "Use os tipos de campo exatos retornados pela descoberta."
+msgstr "Use os tipos de campo exatos retornados pela detecção."
 
 #: core/Mcp/Registry.php:178
 msgid "The request is too large."
@@ -268,7 +268,7 @@ msgstr "Você não tem permissão para esta ação."
 #: core/Mcp/Registry.php:192
 msgid "The result is too large. Use narrower discovery or a smaller page."
 msgstr ""
-"O resultado é muito grande. Use uma descoberta mais restrita ou uma página "
+"O resultado é muito grande. Use uma detecção mais restrita, ou uma página "
 "menor."
 
 #: core/Mcp/Registry.php:197
@@ -320,7 +320,7 @@ msgstr ""
 
 #: core/Mcp/Requirements.php:55
 msgid "Create or update a custom checklist task"
-msgstr "Criar ou atualizar uma tarefa de checklist personalizada"
+msgstr "Criar ou atualizar uma tarefa personalizada da lista de verificação"
 
 #: core/Mcp/Requirements.php:56
 msgid ""
@@ -330,15 +330,16 @@ msgid ""
 "instructions only; this action does not call an AI service or certify its "
 "result."
 msgstr ""
-"Crie uma tarefa de caixa de seleção personalizada ou instrução OpenAI para "
-"um tipo de post suportado, desativada por padrão, ou atualize uma tarefa "
-"existente descoberta usando seu hash mais recente. Novos IDs são gerados "
-"pelo plugin. Tarefas OpenAI configuram apenas instruções; esta ação não "
-"chama um serviço de IA ou certifica seu resultado."
+"Crie uma caixa de seleção personalizada, ou uma tarefa de instruções da "
+"OpenAI, para um tipo de post compatível (desativado por padrão), ou corrija "
+"uma tarefa existente detectada, usando seu hash mais recente. Os novos IDs "
+"são gerados pelo plugin. As tarefas da OpenAI servem apenas para configurar "
+"instruções. Essa ação não aciona um serviço de IA, nem certifica seu "
+"resultado."
 
 #: core/Mcp/Requirements.php:69
 msgid "Remove a custom checklist task"
-msgstr "Remover uma tarefa de checklist personalizada"
+msgstr "Remover uma tarefa personalizada da lista de verificação"
 
 #: core/Mcp/Requirements.php:70
 msgid ""
@@ -347,14 +348,15 @@ msgid ""
 "Native built-in tasks are disabled through their rule rather than deleted. "
 "dry_run checks only."
 msgstr ""
-"Remova uma tarefa personalizada ou OpenAI verificada de um tipo de post "
-"usando seu hash mais recente. Outros tipos de post e metadados de conclusão "
-"histórica do post são retidos. Tarefas nativas integradas são desativadas "
-"por meio de sua regra em vez de excluídas. Verifica apenas dry_run."
+"Remova uma tarefa personalizada verificada ou da OpenAI de um tipo de post "
+"usando seu hash mais recente. Outros tipos de posts e os metadados "
+"históricos de conclusão dos posts são mantidos. As tarefas nativas "
+"integradas são desativadas através de suas regras, em vez de serem "
+"excluídas. Apenas verificações “dry_run”."
 
 #: core/Mcp/Requirements.php:79
 msgid "Reorder checklist tasks"
-msgstr "Reordenar tarefas de checklist"
+msgstr "Reordenar tarefas da lista de verificação"
 
 #: core/Mcp/Requirements.php:80
 msgid ""
@@ -364,15 +366,16 @@ msgid ""
 "requirement hash from the current configuration. dry_run previews without "
 "saving."
 msgstr ""
-"Mova requisitos descobertos para a ordem compartilhada nativa fornecida. A "
-"ordem das regras é compartilhada entre tipos de post, então isso pode "
-"alterar a ordem padrão das tarefas também; modos de Prioridade de "
-"Aparência/Alfabética ainda se aplicam. Usa um hash de requisito da "
-"configuração atual. dry_run pré-visualiza sem salvar."
+"Mova os requisitos detectados para a ordem compartilhada nativa fornecida. "
+"A ordenação das regras é compartilhada entre os tipos de posts, portanto, "
+"isso também pode alterar a ordenação padrão das tarefas. Os modos "
+"“Prioridade da aparência” e “Alfabético” continuam válidos. Usa um hash de "
+"requisitos da configuração atual. O modo “dry_run” exibe uma "
+"pré-visualização sem salvar."
 
 #: core/Mcp/Requirements.php:90
 msgid "Reset renamed checklist labels"
-msgstr "Redefinir rótulos de checklist renomeados"
+msgstr "Redefinir rótulos renomeados da lista de verificação"
 
 #: core/Mcp/Requirements.php:91
 msgid ""
@@ -381,41 +384,42 @@ msgid ""
 "manage_options. Use checklist_hash from get-plugin-settings; dry_run checks "
 "only."
 msgstr ""
-"Redefina os rótulos de tarefas da tela de administração WP nativa e edição "
-"para seus padrões. Isso afeta todas as tarefas/tipos de post, preserva "
-"títulos/regras de tarefas e requer manage_options. Use checklist_hash de "
-"get-plugin-settings; verifica apenas dry_run."
+"Redefine os rótulos das tarefas da tela nativa de administração e edição do "
+"WordPress para seus valores padrão. Isso afeta todas as tarefas/tipos de "
+"posts, preserva os títulos e regras das tarefas e requer a permissão "
+"“manage_options”. Use “checklist_hash” de “get-plugin-settings” e “dry_run” "
+"apenas para verificações."
 
 #: core/Mcp/Requirements.php:108
 msgid "This requirement needs its active Pro integration."
-msgstr "Este requisito precisa de sua integração Pro ativa."
+msgstr "Este requisito requer a integração ativa do Pro."
 
 #: core/Mcp/Requirements.php:111
 #: core/Mcp/Requirements.php:295
 #: core/Mcp/Requirements.php:325
 msgid "Checklist configuration changed. Read it again."
-msgstr "A configuração da Checklist foi alterada. Leia novamente."
+msgstr "Configuração da lista de verificação alterada. Leia novamente."
 
 #: core/Mcp/Requirements.php:118
 #: core/Mcp/Requirements.php:252
 msgid "Enter a task title that remains non-empty after sanitization."
-msgstr "Digite um título de tarefa que permaneça não vazio após a sanitização."
+msgstr "Digite um título de tarefa, que não fique vazio após a higienização."
 
 #: core/Mcp/Requirements.php:123
 msgid "You cannot select users."
-msgstr "Você não pode selecionar usuários."
+msgstr "Não é possível selecionar usuários."
 
 #: core/Mcp/Requirements.php:128
 msgid "Select an eligible user from current choices."
-msgstr "Selecione um usuário elegível entre as opções atuais."
+msgstr "Selecione um usuário qualificado entre as opções atuais."
 
 #: core/Mcp/Requirements.php:136
 msgid "You cannot assign this taxonomy."
-msgstr "Você não pode atribuir essa taxonomy."
+msgstr "Não é possível atribuir esta taxonomia."
 
 #: core/Mcp/Requirements.php:142
 msgid "Read current taxonomy choices before saving."
-msgstr "Leia as escolhas de taxonomy atuais antes de salvar."
+msgstr "Leia as opções atuais de taxonomia, antes de salvar."
 
 #: core/Mcp/Requirements.php:157
 msgid "The minimum cannot exceed a positive maximum."
@@ -425,70 +429,70 @@ msgstr "O mínimo não pode exceder um máximo positivo."
 #: core/Mcp/Requirements.php:255
 msgid "Enable Who can ignore in Settings before changing role exceptions."
 msgstr ""
-"Ative quem pode ignorar nas Configurações antes de alterar as exceções de "
-"função."
+"Ative a opção “Quem pode ignorar” em “Configurações”, antes de alterar as "
+"exceções de função."
 
 #: core/Mcp/Requirements.php:180
 msgid "Include each requirement/post-type target only once."
-msgstr "Inclua cada requisito/tipo de post apenas uma vez."
+msgstr "Inclua cada destino de requisito ou tipo de post apenas uma vez."
 
 #: core/Mcp/Requirements.php:233
 msgid "Choose a configured custom or OpenAI task."
-msgstr "Escolha uma tarefa personalizada configurada ou OpenAI."
+msgstr "Escolha uma tarefa personalizada já configurada, ou uma tarefa da OpenAI."
 
 #: core/Mcp/Requirements.php:236
 msgid "Task kind cannot be changed. Use its discovered kind or create a new task."
 msgstr ""
-"O tipo da tarefa não pode ser alterado. Use seu tipo descoberto ou crie uma "
+"Não é possível alterar o tipo da tarefa. Use o tipo detectado, ou crie uma "
 "nova tarefa."
 
 #: core/Mcp/Requirements.php:292
 msgid "Only custom and OpenAI tasks can be removed."
-msgstr "Somente tarefas personalizadas e OpenAI podem ser removidas."
+msgstr "É possível remover apenas tarefas personalizadas e da OpenAI."
 
 #: core/Mcp/Requirements.php:329
 msgid "Use discovered requirement identifiers."
-msgstr "Use identificadores de requisitos descobertos."
+msgstr "Use os identificadores de requisitos detectados."
 
 #: core/Mcp/Requirements.php:350
 msgid "Settings changed. Read them again."
-msgstr "Configurações alteradas. Leia-as novamente."
+msgstr "Configurações alteradas. Leia novamente."
 
 #: core/Mcp/Settings.php:47
 msgid "Enable User Roles Filter (Who can ignore)"
-msgstr "Ativar Filtro de Papéis de Usuário (Quem pode ignorar)"
+msgstr "Ativar filtro de funções do usuário (quem pode ignorar)"
 
 #: core/Mcp/Settings.php:48
 msgid "Show warning icon"
-msgstr "Mostrar ícone de aviso"
+msgstr "Mostrar ícone de alerta"
 
 #: core/Mcp/Settings.php:49
 msgid "Highlight failing blocks in the editor"
-msgstr "Destacar blocos com falha no editor"
+msgstr "Destacar blocos com falhas no editor"
 
 #: core/Mcp/Settings.php:50
 msgid "Disable the Status option when using Quick Edit"
-msgstr "Desabilitar a opção Status ao usar Edição Rápida"
+msgstr "Desative a opção “Status” ao usar a “Edição rápida”"
 
 #: core/Mcp/Settings.php:51
 msgid "Disable Quick Edit completely"
-msgstr "Desabilitar Edição Rápida completamente"
+msgstr "Desativar completamente a “Edição rápida”"
 
 #: core/Mcp/Settings.php:52
 msgid "Disable Publish button"
-msgstr "Desabilitar botão Publicar"
+msgstr "Desativar o botão “Publicar”"
 
 #: core/Mcp/Settings.php:53
 msgid "Rename task labels"
-msgstr "Renomear rótulos de tarefa"
+msgstr "Renomear rótulos das tarefas"
 
 #: core/Mcp/Settings.php:54
 msgid "Checklist task sort order"
-msgstr "Ordem de classificação da tarefa da Checklist"
+msgstr "Ordenação das tarefas da lista de verificação"
 
 #: core/Mcp/Settings.php:69
 msgid "Read Checklists settings"
-msgstr "Leia as configurações de Checklists"
+msgstr "Ler configurações do Checklists"
 
 #: core/Mcp/Settings.php:70
 msgid ""
@@ -497,14 +501,14 @@ msgid ""
 "non-secret settings. OpenAI/license credentials are excluded. Requires "
 "manage_options."
 msgstr ""
-"Leia as configurações de Tipos de Post, Geral, Opções de Publicação e "
-"Aparência com campos nativos exatos, escolhas e revisões. Pro atual "
-"acrescenta configurações disponíveis não secretas. Credenciais "
-"OpenAI/licença são excluídas. Requer manage_options."
+"Leia as configurações dos tipos de posts, geral, opções de publicação e "
+"aparência com os campos, opções e revisões nativas exatas. O Pro adiciona "
+"as configurações não confidenciais disponíveis. As credenciais da "
+"OpenAI/licença estão excluídas. Requer a permissão “manage_options”."
 
 #: core/Mcp/Settings.php:78
 msgid "Update Checklists settings"
-msgstr "Atualizar as configurações de Checklists"
+msgstr "Atualizar configurações do Checklists"
 
 #: core/Mcp/Settings.php:79
 msgid ""
@@ -514,16 +518,16 @@ msgid ""
 "validation without saving. Feature-specific settings retain dependency and "
 "edition gates."
 msgstr ""
-"Patch as configurações descobertas utilizando o hash mais recente. Entradas "
-"booleanas mapeiam para armazenamento nativo de sim/não ou ligado/desligado; "
-"post_types é uma lista de nomes habilitados. Preserva configurações e "
-"credenciais omitidas. dry_run pré-visualiza a validação nativa sem salvar. "
-"Configurações específicas de recursos mantêm dependências e portões de "
-"edição."
+"Aplique correções às configurações detectadas, usando o hash mais recente. "
+"As entradas booleanas são mapeadas para o armazenamento nativo “sim/não” ou "
+"“ativado/desativado”. “post_types” é uma lista de nomes ativados. Preserva "
+"as configurações e credenciais omitidas. “dry_run” exibe uma "
+"pré-visualização da validação nativa sem salvar. As configurações "
+"específicas de recursos mantêm as restrições de dependência e de edição."
 
 #: core/Mcp/Settings.php:89
 msgid "Enable an optional Checklists feature"
-msgstr "Ativar um recurso opcional de Checklists"
+msgstr "Ativar um recurso opcional do Checklists"
 
 #: core/Mcp/Settings.php:90
 msgid ""
@@ -532,15 +536,15 @@ msgid ""
 "Uses the latest feature inventory hash. Changes take effect in a fresh "
 "request."
 msgstr ""
-"Ativar ou desativar um módulo opcional descoberto. Módulos "
-"principais/carregados automaticamente não podem ser desativados. Requer "
-"manage_options e disponibilidade real do módulo. Usa o hash do inventário "
-"de recursos mais recente. As mudanças entram em vigor em uma nova "
+"Ative ou desative um módulo opcional detectado. Não é possível desativar "
+"módulos principais ou carregados automaticamente. Requer a permissão "
+"“manage_options” e a disponibilidade efetiva do módulo. Usa o hash mais "
+"recente do inventário de recursos. As alterações são aplicadas na próxima "
 "solicitação."
 
 #: core/Mcp/Settings.php:129
 msgid "Settings changed. Read them again before saving."
-msgstr "Configurações alteradas. Leia-as novamente antes de salvar."
+msgstr "Configurações alteradas. Leia novamente antes de salvar."
 
 #: core/Mcp/Settings.php:139
 msgid "This setting requires its active integration."
@@ -552,19 +556,19 @@ msgstr "A validação nativa não aceitou esta configuração."
 
 #: core/Mcp/Settings.php:192
 msgid "Feature settings changed. Discover them again."
-msgstr "Configurações de recursos alteradas. Descubra-as novamente."
+msgstr "Configurações dos recursos alteradas. Detecte novamente."
 
 #: core/Mcp/Settings.php:200
 msgid "This core module cannot be switched through MCP."
-msgstr "Este módulo principal não pode ser trocado através do MCP."
+msgstr "Não é possível alternar este módulo principal através do MCP."
 
 #: core/Mcp/Settings.php:210
 msgid "Choose an available feature from discovery."
-msgstr "Escolha um recurso disponível da descoberta."
+msgstr "Escolha um recurso disponível na detecção."
 
 #: core/Mcp/Tasks.php:38
 msgid "Read a post checklist"
-msgstr "Leia uma checklist de post"
+msgstr "Ler a lista de verificação de um post"
 
 #: core/Mcp/Tasks.php:39
 msgid ""
@@ -574,15 +578,17 @@ msgid ""
 "checks. OpenAI calls are not performed. Includes manual completion "
 "permissions and current revision."
 msgstr ""
-"Leia a checklist nativa para um post salvo editável, respeitando papéis "
-"ignorados e exclusões de status/taxonomy Pro ativo. Resultados são "
-"instantâneas do servidor nativo, não uma garantia sobre conteúdo não salvo "
-"no editor ou verificações apenas em JavaScript. Chamadas OpenAI não são "
-"realizadas. Inclui permissões de conclusão manual e revisão atual."
+"Leia a lista de verificação nativa de um post salvo e editável, levando em "
+"consideração as funções ignoradas e as exclusões ativas relacionadas ao "
+"status ou à taxonomia do Pro. Os resultados são instantâneos nativos do "
+"servidor, não constituindo uma garantia quanto ao conteúdo não salvo do "
+"editor ou às verificações realizadas exclusivamente por JavaScript. Não são "
+"realizadas chamadas à OpenAI. Inclui permissões de preenchimento manual e a "
+"revisão atual."
 
 #: core/Mcp/Tasks.php:47
 msgid "Complete or reopen manual checklist tasks"
-msgstr "Complete ou reabra tarefas manuais da checklist"
+msgstr "Concluir ou reabrir tarefas da lista de verificação manual"
 
 #: core/Mcp/Tasks.php:48
 msgid ""
@@ -593,23 +599,24 @@ msgid ""
 "without saving."
 msgstr ""
 "Defina estados booleanos explícitos para caixas de seleção personalizadas "
-"configuradas e habilitadas ou aprovações em um post editável usando sua "
-"última revisão. Verifica as restrições de papel/usuário nativas de cada "
-"tarefa e a permissão de post-meta antes de qualquer gravação. Resultados "
-"automáticos e OpenAI não podem ser forjados. dry_run valida sem salvar."
+"ou aprovações configuradas e ativadas em um post editável, usando sua "
+"revisão mais recente. Verifica as restrições nativas de função/usuário de "
+"cada tarefa e a permissão de metadados do post, antes de qualquer gravação. "
+"Os resultados automáticos e da OpenAI não podem ser falsificados. O "
+"“dry_run” valida sem salvar."
 
 #: core/Mcp/Tasks.php:87
 msgid "The post or checklist changed. Read it again."
-msgstr "O post ou checklist mudou. Leia novamente."
+msgstr "O post ou a lista de verificação foi alterado. Leia novamente."
 
 #: core/Mcp/Tasks.php:93
 msgid "You cannot mark this task for this post."
-msgstr "Você não pode marcar esta tarefa para este post."
+msgstr "Não é possível marcar esta tarefa para este post."
 
 #: core/Mcp/Tasks.php:131
 msgid "Task state could not be saved; original states were restored."
 msgstr ""
-"O estado da tarefa não pôde ser salvo; os estados originais foram "
+"Não foi possível salvar o estado da tarefa. Os estados originais foram "
 "restaurados."
 
 #: core/Mcp/Tasks.php:132
@@ -617,8 +624,8 @@ msgid ""
 "Task state save failed and recovery was incomplete. Read the checklist "
 "before retrying."
 msgstr ""
-"Falha ao salvar o estado da tarefa e a recuperação foi incompleta. Leia a "
-"lista de verificação antes de tentar novamente."
+"Falha ao salvar o estado da tarefa e a recuperação não foi concluída. Leia "
+"a lista de verificação, antes de tentar novamente."
 
 #: core/Plugin.php:84
 #: modules/settings/settings.php:137
@@ -711,19 +718,19 @@ msgstr "Editar rótulo"
 #: core/Requirement/Base_requirement.php:405
 #, php-format
 msgid "Set requirement status for %s"
-msgstr "Definir status de requisito para %s"
+msgstr "Definir o status do requisito para %s"
 
 #: core/Requirement/Base_requirement.php:454
 msgid "Task status: Disabled, Recommended or Required"
-msgstr "Status da tarefa: Desabilitado, Recomendado ou Necessário"
+msgstr "Status da tarefa: desativado, recomendado ou obrigatório"
 
 #: core/Requirement/Base_requirement.php:455
 msgid "WP Admin label"
-msgstr "rótulo do WP Admin"
+msgstr "Rótulo do painel administrativo do WP"
 
 #: core/Requirement/Base_requirement.php:456
 msgid "Editing screen label"
-msgstr "Editando rótulo da tela"
+msgstr "Rótulo da tela de edição"
 
 #: core/Requirement/Base_requirement.php:458
 msgid "Who can ignore this task?"
@@ -735,21 +742,21 @@ msgstr "Mínimo"
 
 #: core/Requirement/Base_requirement.php:463
 msgid "Maximum; zero or empty has no upper limit"
-msgstr "Máximo; zero ou vazio não tem limite superior"
+msgstr "Máximo: zero ou vazio não tem limite superior"
 
 #: core/Requirement/Base_requirement.php:484
 msgid "Time in 24-hour HH:MM format"
-msgstr "Hora no formato 24 horas HH:MM"
+msgstr "Hora no formato de 24 horas HH:MM"
 
 #: core/Requirement/Base_requirement.php:488
 msgid "Task title or instruction"
-msgstr "Título ou instrução da tarefa"
+msgstr "Título da tarefa ou instrução"
 
 #: core/Requirement/Base_time.php:147
 #: core/Requirement/Pro_Requirement.php:102
 #, php-format
 msgid "Set time for %s"
-msgstr "Definir tempo para %s"
+msgstr "Definir horário para %s"
 
 #: core/Requirement/Categories_count.php:47
 msgid "Number of categories"
@@ -1009,7 +1016,7 @@ msgstr "OpenAI"
 #: core/Requirement/Openai_item.php:100
 #: modules/checklists/checklists.php:848
 msgid "OpenAI task prompt"
-msgstr "Prompt da tarefa OpenAI"
+msgstr "Prompt da tarefa da OpenAI"
 
 #: core/Requirement/Openai_item.php:104
 #: modules/checklists/checklists.php:857
@@ -1373,11 +1380,11 @@ msgstr "Pesquisando..."
 
 #: modules/checklists/checklists.php:849
 msgid "Set requirement status"
-msgstr "Definir status de requisito"
+msgstr "Definir o status do requisito"
 
 #: modules/checklists/checklists.php:850
 msgid "Roles that can ignore this task"
-msgstr "Funções que podem ignorar esta tarefa"
+msgstr "Funções que podem ignorar essa tarefa"
 
 #: modules/checklists/checklists.php:851
 msgid "Roles that can mark this task as complete"
@@ -1393,11 +1400,11 @@ msgstr "Tarefa personalizada removida."
 
 #: modules/checklists/checklists.php:854
 msgid "OpenAI prompt task added."
-msgstr "Tarefa de prompt OpenAI adicionada."
+msgstr "Tarefa de prompt da OpenAI adicionada."
 
 #: modules/checklists/checklists.php:855
 msgid "OpenAI prompt task removed."
-msgstr "Tarefa de prompt OpenAI removida."
+msgstr "Tarefa de prompt da OpenAI removida."
 
 #: modules/checklists/checklists.php:858
 msgid "Suggested Prompts"
@@ -1498,7 +1505,7 @@ msgstr "Não é obrigatório, mas é importante: "
 
 #: modules/checklists/checklists.php:1193
 msgid "These recommendations are missing:"
-msgstr "Estas recomendações estão faltando:"
+msgstr "Faltam estas recomendações:"
 
 #: modules/checklists/checklists.php:1199
 msgid "One or more items in the checklist are not completed"
@@ -1526,7 +1533,7 @@ msgstr "Não concluído"
 
 #: modules/checklists/checklists.php:1213
 msgid "Dismiss this notice."
-msgstr "Desconsiderar este aviso."
+msgstr "Dispensar esta notificação."
 
 #: modules/checklists/checklists.php:1215
 #. translators: Live count badge next to a counter task with a maximum. %1$s is the current count, %2$s is the maximum.
@@ -1536,15 +1543,13 @@ msgstr "%1$s / %2$s"
 
 #: modules/checklists/checklists.php:1217
 #. translators: Live count badge next to a counter task with only a minimum. %1$s is the current count, %2$s is the minimum.
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s, min %2$s"
-msgstr "%1$s, min %2$s"
+msgstr "%1$s, mínimo de %2$s"
 
 #: modules/checklists/checklists.php:1218
 msgid "The checklist task could not be saved. Please try again."
-msgstr ""
-"A tarefa da lista de verificação não pôde ser salva. Por favor, tente "
-"novamente."
+msgstr "Não foi possível salvar a tarefa da lista de verificação. Tente novamente."
 
 #: modules/checklists/checklists.php:1255
 #, php-format
@@ -1620,123 +1625,127 @@ msgid "Featured image width"
 msgstr "Largura da imagem destacada"
 
 #: modules/checklists/pro-requirements.php:60
+msgid "Featured image file type"
+msgstr "Tipo de arquivo da imagem destacada"
+
+#: modules/checklists/pro-requirements.php:67
 msgid "H1, H2, H3 etc tags are used in logical order"
 msgstr "As tags H1, H2, H3 etc. são usadas em ordem lógica"
 
-#: modules/checklists/pro-requirements.php:69
+#: modules/checklists/pro-requirements.php:76
 msgid "Number of images in content"
 msgstr "Número de imagens no conteúdo"
 
-#: modules/checklists/pro-requirements.php:78
+#: modules/checklists/pro-requirements.php:85
 msgid "Number of characters in image captions"
 msgstr "Número de caracteres nas legendas de imagens"
 
-#: modules/checklists/pro-requirements.php:87
+#: modules/checklists/pro-requirements.php:94
 msgid "Number of audio items in content"
 msgstr "Número de itens de áudio no conteúdo"
 
-#: modules/checklists/pro-requirements.php:96
+#: modules/checklists/pro-requirements.php:103
 msgid "Number of video items in content"
 msgstr "Número de itens de vídeo no conteúdo"
 
-#: modules/checklists/pro-requirements.php:105
+#: modules/checklists/pro-requirements.php:112
 msgid "Approved by role"
 msgstr "Aprovado pela função"
 
-#: modules/checklists/pro-requirements.php:112
+#: modules/checklists/pro-requirements.php:119
 msgid "Approved by specific user"
 msgstr "Aprovado por um determinado usuário"
 
-#: modules/checklists/pro-requirements.php:119
+#: modules/checklists/pro-requirements.php:126
 msgid "Avoid heading tags in content"
 msgstr "Evite tags de título no conteúdo"
 
-#: modules/checklists/pro-requirements.php:126
+#: modules/checklists/pro-requirements.php:133
 msgid "Prohibited words"
 msgstr "Palavras não permitidas"
 
-#: modules/checklists/pro-requirements.php:133
+#: modules/checklists/pro-requirements.php:140
 msgid "Required words"
 msgstr "Palavras obrigatórias"
 
-#: modules/checklists/pro-requirements.php:140
+#: modules/checklists/pro-requirements.php:147
 msgid "Publish time should be at a specific time"
 msgstr "O horário de publicação precisa ser definido como uma determinada hora"
 
-#: modules/checklists/pro-requirements.php:148
+#: modules/checklists/pro-requirements.php:155
 msgid "Publish time should be in the future"
 msgstr "O horário de publicação precisa ser no futuro"
 
-#: modules/checklists/pro-requirements.php:156
+#: modules/checklists/pro-requirements.php:163
 msgid "Rank Math SEO Score"
 msgstr "Pontuação do Rank Math SEO"
 
-#: modules/checklists/pro-requirements.php:165
+#: modules/checklists/pro-requirements.php:172
 msgid "Only one H1 tag in content"
 msgstr "Apenas uma tag H1 no conteúdo"
 
-#: modules/checklists/pro-requirements.php:172
+#: modules/checklists/pro-requirements.php:179
 msgid "Tables have a header row"
 msgstr "As tabelas têm uma linha de cabeçalho"
 
-#: modules/checklists/pro-requirements.php:179
+#: modules/checklists/pro-requirements.php:186
 msgid "Check the \"Allow backorders?\" box"
 msgstr "Marcar a caixa \"Permitir pedidos em atraso?\""
 
-#: modules/checklists/pro-requirements.php:187
+#: modules/checklists/pro-requirements.php:194
 msgid "Select some products for \"Cross-sells\""
 msgstr "Selecione alguns produtos para “Vendas cruzadas (cross-sells)”"
 
-#: modules/checklists/pro-requirements.php:195
+#: modules/checklists/pro-requirements.php:202
 msgid "Discount for the \"Sale price\""
 msgstr "Desconto para o “Preço de venda”"
 
-#: modules/checklists/pro-requirements.php:203
+#: modules/checklists/pro-requirements.php:210
 msgid "Check the \"Downloadable\" box"
 msgstr "Marcar a caixa “Baixável”"
 
-#: modules/checklists/pro-requirements.php:211
+#: modules/checklists/pro-requirements.php:218
 msgid "Product image"
 msgstr "Imagem do produto"
 
-#: modules/checklists/pro-requirements.php:219
+#: modules/checklists/pro-requirements.php:226
 msgid "Check the \"Manage stock?\" box"
 msgstr "Marcar a caixa “Gerenciar estoque?”"
 
-#: modules/checklists/pro-requirements.php:227
+#: modules/checklists/pro-requirements.php:234
 msgid "Enter a \"Regular price\""
 msgstr "Digitar um “Preço normal”"
 
-#: modules/checklists/pro-requirements.php:235
+#: modules/checklists/pro-requirements.php:242
 msgid "Enter a \"Sale price\""
 msgstr "Digitar um “Preço de venda”"
 
-#: modules/checklists/pro-requirements.php:243
+#: modules/checklists/pro-requirements.php:250
 msgid "Schedule the \"Sale price\""
 msgstr "Agendar o “Preço de venda”"
 
-#: modules/checklists/pro-requirements.php:251
+#: modules/checklists/pro-requirements.php:258
 msgid "Enter a \"SKU\""
 msgstr "Digitar um “SKU”"
 
-#: modules/checklists/pro-requirements.php:259
+#: modules/checklists/pro-requirements.php:266
 msgid "Check the \"Sold individually\" box"
 msgstr "Marcar a caixa “Vendido individualmente”"
 
-#: modules/checklists/pro-requirements.php:267
+#: modules/checklists/pro-requirements.php:274
 msgid "Select some products for \"Upsells\""
 msgstr "Selecione alguns produtos para “Vendas adicionais (upsells)”"
 
-#: modules/checklists/pro-requirements.php:275
+#: modules/checklists/pro-requirements.php:282
 msgid "Check the \"Virtual\" box"
 msgstr "Marcar a caixa “Virtual”"
 
-#: modules/checklists/pro-requirements.php:306
+#: modules/checklists/pro-requirements.php:313
 #, php-format
 msgid "Number of Characters in %s field"
 msgstr "Número de caracteres no campo %s"
 
-#: modules/checklists/pro-requirements.php:319
+#: modules/checklists/pro-requirements.php:326
 #, php-format
 msgid "%s is filled"
 msgstr "%s está preenchido"
@@ -1776,7 +1785,7 @@ msgstr "Salvar alterações"
 
 #: modules/checklists/templates/global-checklists.php:16
 msgid "Post types"
-msgstr "Tipos de postagem"
+msgstr "Tipos de posts"
 
 #: modules/checklists/templates/global-checklists.php:74
 #, php-format
