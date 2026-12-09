@@ -1,6 +1,6 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
-[2.32.0] - 9 December, 2026
+[2.32.0] - 10 December, 2026
 
 - Added: "Featured image file type" is listed with the other Pro tasks on the Featured Image tab #1264
 
