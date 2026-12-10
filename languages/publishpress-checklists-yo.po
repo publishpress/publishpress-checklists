@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-01-27T14:26:22+00:00\n"
-"PO-Revision-Date: 2026-11-12 14:38+0000\n"
+"PO-Revision-Date: 2026-12-09 14:41+0000\n"
 "X-Generator: Weblate 5.14.3\n"
 "X-Domain: publishpress-checklists\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
@@ -1533,7 +1533,7 @@ msgstr "Iṣẹ atokọ ko le fipamọ. Jọwọ gbiyanju lẹẹkansi."
 #: modules/checklists/checklists.php:1255
 #, php-format
 msgid "You don't have to complete any %sChecklist tasks%s."
-msgstr "Iwọ ko ni lati pari eyikeyi %Ise akojo aseyewo%s."
+msgstr "O kò ní láti parí èyíkéyìí nínú àwọn iṣẹ́-ṣiṣe %sàkójọ àyẹ̀wò%s."
 
 #: modules/checklists/checklists.php:1261
 #: modules/checklists/assets/js/gutenberg-panel.jsx:545
@@ -1602,123 +1602,127 @@ msgid "Featured image width"
 msgstr "Iwọn aworan to wa ninu àfihàn"
 
 #: modules/checklists/pro-requirements.php:60
+msgid "Featured image file type"
+msgstr "Irú fáìlì àwòrán àkànṣe"
+
+#: modules/checklists/pro-requirements.php:67
 msgid "H1, H2, H3 etc tags are used in logical order"
 msgstr "Awọn afi H1, H2, H3 ati bẹbẹ lọ ni a lo ni aṣẹ to tọ"
 
-#: modules/checklists/pro-requirements.php:69
+#: modules/checklists/pro-requirements.php:76
 msgid "Number of images in content"
 msgstr "Iye awọn aworan nínú akoonu"
 
-#: modules/checklists/pro-requirements.php:78
+#: modules/checklists/pro-requirements.php:85
 msgid "Number of characters in image captions"
 msgstr "Iye awọn ohun kikọ nínú akọsilẹ aworan"
 
-#: modules/checklists/pro-requirements.php:87
+#: modules/checklists/pro-requirements.php:94
 msgid "Number of audio items in content"
 msgstr "Iye awọn ohun ohun ni akoonu"
 
-#: modules/checklists/pro-requirements.php:96
+#: modules/checklists/pro-requirements.php:103
 msgid "Number of video items in content"
 msgstr "Iye awọn ohun fidio ni akoonu"
 
-#: modules/checklists/pro-requirements.php:105
+#: modules/checklists/pro-requirements.php:112
 msgid "Approved by role"
 msgstr "A fọwọsi nipasẹ ipa"
 
-#: modules/checklists/pro-requirements.php:112
+#: modules/checklists/pro-requirements.php:119
 msgid "Approved by specific user"
 msgstr "Tẹnumọ nipasẹ olumulo kan pato"
 
-#: modules/checklists/pro-requirements.php:119
+#: modules/checklists/pro-requirements.php:126
 msgid "Avoid heading tags in content"
 msgstr "Yago fun awọn aami akọsori nínú akoonu"
 
-#: modules/checklists/pro-requirements.php:126
+#: modules/checklists/pro-requirements.php:133
 msgid "Prohibited words"
 msgstr "Awọn ọrọ ti a ko gba laaye"
 
-#: modules/checklists/pro-requirements.php:133
+#: modules/checklists/pro-requirements.php:140
 msgid "Required words"
 msgstr "Awọn ọrọ ti a beere"
 
-#: modules/checklists/pro-requirements.php:140
+#: modules/checklists/pro-requirements.php:147
 msgid "Publish time should be at a specific time"
 msgstr "Akoko ikede gbọdọ jẹ ni akoko kan pato"
 
-#: modules/checklists/pro-requirements.php:148
+#: modules/checklists/pro-requirements.php:155
 msgid "Publish time should be in the future"
 msgstr "Akoko ikede yẹ ki o wa ninu ọjọ iwaju"
 
-#: modules/checklists/pro-requirements.php:156
+#: modules/checklists/pro-requirements.php:163
 msgid "Rank Math SEO Score"
 msgstr "Iwọn SEO Rank Math"
 
-#: modules/checklists/pro-requirements.php:165
+#: modules/checklists/pro-requirements.php:172
 msgid "Only one H1 tag in content"
 msgstr "Kàn H1 kan ṣoṣo nínú akoonu"
 
-#: modules/checklists/pro-requirements.php:172
+#: modules/checklists/pro-requirements.php:179
 msgid "Tables have a header row"
 msgstr "Àwọn tabili ni kópa àkọsílẹ"
 
-#: modules/checklists/pro-requirements.php:179
+#: modules/checklists/pro-requirements.php:186
 msgid "Check the \"Allow backorders?\" box"
 msgstr "Ṣayẹwo apoti \"Ṣe iwọ yoo gba awọn aṣẹ pada?\""
 
-#: modules/checklists/pro-requirements.php:187
+#: modules/checklists/pro-requirements.php:194
 msgid "Select some products for \"Cross-sells\""
 msgstr "Yan diẹ ninu awọn ọja fun \"Cross-sells\""
 
-#: modules/checklists/pro-requirements.php:195
+#: modules/checklists/pro-requirements.php:202
 msgid "Discount for the \"Sale price\""
 msgstr "Idinku fun \"Iye tita\""
 
-#: modules/checklists/pro-requirements.php:203
+#: modules/checklists/pro-requirements.php:210
 msgid "Check the \"Downloadable\" box"
 msgstr "Ṣayẹwo apoti \"Downloadable\""
 
-#: modules/checklists/pro-requirements.php:211
+#: modules/checklists/pro-requirements.php:218
 msgid "Product image"
 msgstr "Aworan ọja"
 
-#: modules/checklists/pro-requirements.php:219
+#: modules/checklists/pro-requirements.php:226
 msgid "Check the \"Manage stock?\" box"
 msgstr "Ṣayẹwo apoti \"Ṣakoso iṣura?\""
 
-#: modules/checklists/pro-requirements.php:227
+#: modules/checklists/pro-requirements.php:234
 msgid "Enter a \"Regular price\""
 msgstr "Tẹ ọrọ \"Iye deede\""
 
-#: modules/checklists/pro-requirements.php:235
+#: modules/checklists/pro-requirements.php:242
 msgid "Enter a \"Sale price\""
 msgstr "Tẹ ọrọ \"Iye tita\""
 
-#: modules/checklists/pro-requirements.php:243
+#: modules/checklists/pro-requirements.php:250
 msgid "Schedule the \"Sale price\""
 msgstr "Ṣeto \"Iye tita\""
 
-#: modules/checklists/pro-requirements.php:251
+#: modules/checklists/pro-requirements.php:258
 msgid "Enter a \"SKU\""
 msgstr "Tẹ ọrọ \"SKU\""
 
-#: modules/checklists/pro-requirements.php:259
+#: modules/checklists/pro-requirements.php:266
 msgid "Check the \"Sold individually\" box"
 msgstr "Ṣayẹwo apoti \"Ta ni kọọkan\""
 
-#: modules/checklists/pro-requirements.php:267
+#: modules/checklists/pro-requirements.php:274
 msgid "Select some products for \"Upsells\""
 msgstr "Yan diẹ ninu awọn ọja fun \"Upsells\""
 
-#: modules/checklists/pro-requirements.php:275
+#: modules/checklists/pro-requirements.php:282
 msgid "Check the \"Virtual\" box"
 msgstr "Ṣayẹwo apoti \"Virtual\""
 
-#: modules/checklists/pro-requirements.php:306
+#: modules/checklists/pro-requirements.php:313
 #, php-format
 msgid "Number of Characters in %s field"
 msgstr "Iye awọn ohun kikọ ninu aaye %s"
 
-#: modules/checklists/pro-requirements.php:319
+#: modules/checklists/pro-requirements.php:326
 #, php-format
 msgid "%s is filled"
 msgstr "%s ti kun"

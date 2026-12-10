@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-16T15:09:09+00:00\n"
-"PO-Revision-Date: 2026-11-12 14:34+0000\n"
+"PO-Revision-Date: 2026-12-09 14:41+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress-checklists\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
@@ -1566,123 +1566,127 @@ msgid "Featured image width"
 msgstr "대표 이미지 너비"
 
 #: modules/checklists/pro-requirements.php:60
+msgid "Featured image file type"
+msgstr "대표 이미지 파일 형식"
+
+#: modules/checklists/pro-requirements.php:67
 msgid "H1, H2, H3 etc tags are used in logical order"
 msgstr "H1, H2, H3 등의 태그는 논리적인 순서로 사용됩니다"
 
-#: modules/checklists/pro-requirements.php:69
+#: modules/checklists/pro-requirements.php:76
 msgid "Number of images in content"
 msgstr "내용 내 이미지 수"
 
-#: modules/checklists/pro-requirements.php:78
+#: modules/checklists/pro-requirements.php:85
 msgid "Number of characters in image captions"
 msgstr "이미지 캡션의 문자 수"
 
-#: modules/checklists/pro-requirements.php:87
+#: modules/checklists/pro-requirements.php:94
 msgid "Number of audio items in content"
 msgstr "컨텐츠의 오디오 항목 수"
 
-#: modules/checklists/pro-requirements.php:96
+#: modules/checklists/pro-requirements.php:103
 msgid "Number of video items in content"
 msgstr "컨텐츠의 비디오 항목 수"
 
-#: modules/checklists/pro-requirements.php:105
+#: modules/checklists/pro-requirements.php:112
 msgid "Approved by role"
 msgstr "역할에 의해 승인됨"
 
-#: modules/checklists/pro-requirements.php:112
+#: modules/checklists/pro-requirements.php:119
 msgid "Approved by specific user"
 msgstr "특정 사용자에 의해 승인됨"
 
-#: modules/checklists/pro-requirements.php:119
+#: modules/checklists/pro-requirements.php:126
 msgid "Avoid heading tags in content"
 msgstr "내용 내 제목 태그 피하기"
 
-#: modules/checklists/pro-requirements.php:126
+#: modules/checklists/pro-requirements.php:133
 msgid "Prohibited words"
 msgstr "금지된 단어"
 
-#: modules/checklists/pro-requirements.php:133
+#: modules/checklists/pro-requirements.php:140
 msgid "Required words"
 msgstr "필수 단어"
 
-#: modules/checklists/pro-requirements.php:140
+#: modules/checklists/pro-requirements.php:147
 msgid "Publish time should be at a specific time"
 msgstr "게시 시간은 특정 시간이어야 합니다."
 
-#: modules/checklists/pro-requirements.php:148
+#: modules/checklists/pro-requirements.php:155
 msgid "Publish time should be in the future"
 msgstr "게시 시간은 미래여야 합니다"
 
-#: modules/checklists/pro-requirements.php:156
+#: modules/checklists/pro-requirements.php:163
 msgid "Rank Math SEO Score"
 msgstr "랭크 매스 SEO 점수"
 
-#: modules/checklists/pro-requirements.php:165
+#: modules/checklists/pro-requirements.php:172
 msgid "Only one H1 tag in content"
 msgstr "내용 내 H1 태그는 하나만 사용"
 
-#: modules/checklists/pro-requirements.php:172
+#: modules/checklists/pro-requirements.php:179
 msgid "Tables have a header row"
 msgstr "테이블에는 헤더 행이 있습니다"
 
-#: modules/checklists/pro-requirements.php:179
+#: modules/checklists/pro-requirements.php:186
 msgid "Check the \"Allow backorders?\" box"
 msgstr "\"백오더 허용?\" 박스를 확인하세요"
 
-#: modules/checklists/pro-requirements.php:187
+#: modules/checklists/pro-requirements.php:194
 msgid "Select some products for \"Cross-sells\""
 msgstr "\"교차 판매\"를 위한 제품을 선택하세요"
 
-#: modules/checklists/pro-requirements.php:195
+#: modules/checklists/pro-requirements.php:202
 msgid "Discount for the \"Sale price\""
 msgstr "\"판매 가격\"에 대한 할인"
 
-#: modules/checklists/pro-requirements.php:203
+#: modules/checklists/pro-requirements.php:210
 msgid "Check the \"Downloadable\" box"
 msgstr "\"다운로드 가능\" 상자를 체크하세요"
 
-#: modules/checklists/pro-requirements.php:211
+#: modules/checklists/pro-requirements.php:218
 msgid "Product image"
 msgstr "제품 이미지"
 
-#: modules/checklists/pro-requirements.php:219
+#: modules/checklists/pro-requirements.php:226
 msgid "Check the \"Manage stock?\" box"
 msgstr "\"재고 관리?\" 상자를 체크하세요"
 
-#: modules/checklists/pro-requirements.php:227
+#: modules/checklists/pro-requirements.php:234
 msgid "Enter a \"Regular price\""
 msgstr "\"정상 가격\"을 입력하세요"
 
-#: modules/checklists/pro-requirements.php:235
+#: modules/checklists/pro-requirements.php:242
 msgid "Enter a \"Sale price\""
 msgstr "\"판매 가격\"을 입력하세요"
 
-#: modules/checklists/pro-requirements.php:243
+#: modules/checklists/pro-requirements.php:250
 msgid "Schedule the \"Sale price\""
 msgstr "\"판매 가격\"을 예약하세요"
 
-#: modules/checklists/pro-requirements.php:251
+#: modules/checklists/pro-requirements.php:258
 msgid "Enter a \"SKU\""
 msgstr "\"SKU\"를 입력하세요"
 
-#: modules/checklists/pro-requirements.php:259
+#: modules/checklists/pro-requirements.php:266
 msgid "Check the \"Sold individually\" box"
 msgstr "\"개별 판매\" 상자를 체크하세요"
 
-#: modules/checklists/pro-requirements.php:267
+#: modules/checklists/pro-requirements.php:274
 msgid "Select some products for \"Upsells\""
 msgstr "\"상향 판매\"를 위한 제품을 선택하세요"
 
-#: modules/checklists/pro-requirements.php:275
+#: modules/checklists/pro-requirements.php:282
 msgid "Check the \"Virtual\" box"
 msgstr "\"가상\" 상자를 체크하세요"
 
-#: modules/checklists/pro-requirements.php:306
+#: modules/checklists/pro-requirements.php:313
 #, php-format
 msgid "Number of Characters in %s field"
 msgstr "%s 필드의 문자 수"
 
-#: modules/checklists/pro-requirements.php:319
+#: modules/checklists/pro-requirements.php:326
 #, php-format
 msgid "%s is filled"
 msgstr "%s 가 채워졌습니다"

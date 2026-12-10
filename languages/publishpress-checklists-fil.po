@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-16T15:09:09+00:00\n"
-"PO-Revision-Date: 2026-11-12 14:33+0000\n"
+"PO-Revision-Date: 2026-12-09 14:41+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress-checklists\n"
 "Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 "
@@ -1651,123 +1651,127 @@ msgid "Featured image width"
 msgstr "Lapad ng tampok na imahe"
 
 #: modules/checklists/pro-requirements.php:60
+msgid "Featured image file type"
+msgstr "Uri ng file ng tampok na larawan"
+
+#: modules/checklists/pro-requirements.php:67
 msgid "H1, H2, H3 etc tags are used in logical order"
 msgstr "Ginagamit ang mga tag na H1, H2, H3 atbp sa lohikal na pagkakasunod-sunod"
 
-#: modules/checklists/pro-requirements.php:69
+#: modules/checklists/pro-requirements.php:76
 msgid "Number of images in content"
 msgstr "Bilang ng mga imahe sa nilalaman"
 
-#: modules/checklists/pro-requirements.php:78
+#: modules/checklists/pro-requirements.php:85
 msgid "Number of characters in image captions"
 msgstr "Bilang ng mga karakter sa mga caption ng imahe"
 
-#: modules/checklists/pro-requirements.php:87
+#: modules/checklists/pro-requirements.php:94
 msgid "Number of audio items in content"
 msgstr "Bilang ng mga audio item sa nilalaman"
 
-#: modules/checklists/pro-requirements.php:96
+#: modules/checklists/pro-requirements.php:103
 msgid "Number of video items in content"
 msgstr "Bilang ng mga video item sa nilalaman"
 
-#: modules/checklists/pro-requirements.php:105
+#: modules/checklists/pro-requirements.php:112
 msgid "Approved by role"
 msgstr "Naaprubahan ng role"
 
-#: modules/checklists/pro-requirements.php:112
+#: modules/checklists/pro-requirements.php:119
 msgid "Approved by specific user"
 msgstr "Naaprubahan ng tiyak na gumagamit"
 
-#: modules/checklists/pro-requirements.php:119
+#: modules/checklists/pro-requirements.php:126
 msgid "Avoid heading tags in content"
 msgstr "Iwasan ang mga heading tag sa nilalaman"
 
-#: modules/checklists/pro-requirements.php:126
+#: modules/checklists/pro-requirements.php:133
 msgid "Prohibited words"
 msgstr "Bawal na mga salita"
 
-#: modules/checklists/pro-requirements.php:133
+#: modules/checklists/pro-requirements.php:140
 msgid "Required words"
 msgstr "Mga kinakailangang salita"
 
-#: modules/checklists/pro-requirements.php:140
+#: modules/checklists/pro-requirements.php:147
 msgid "Publish time should be at a specific time"
 msgstr "Dapat sa isang tiyak na oras ang oras ng pag-publish"
 
-#: modules/checklists/pro-requirements.php:148
+#: modules/checklists/pro-requirements.php:155
 msgid "Publish time should be in the future"
 msgstr "Dapat nasa hinaharap ang oras ng publikasyon"
 
-#: modules/checklists/pro-requirements.php:156, fuzzy
+#: modules/checklists/pro-requirements.php:163, fuzzy
 msgid "Rank Math SEO Score"
 msgstr "Rank Math SEO Score"
 
-#: modules/checklists/pro-requirements.php:165
+#: modules/checklists/pro-requirements.php:172
 msgid "Only one H1 tag in content"
 msgstr "Isang H1 tag lamang sa nilalaman"
 
-#: modules/checklists/pro-requirements.php:172
+#: modules/checklists/pro-requirements.php:179
 msgid "Tables have a header row"
 msgstr "May header row ang mga talahanayan"
 
-#: modules/checklists/pro-requirements.php:179
+#: modules/checklists/pro-requirements.php:186
 msgid "Check the \"Allow backorders?\" box"
 msgstr "Suriin ang kahon na \"Payagan ang backorders?\""
 
-#: modules/checklists/pro-requirements.php:187
+#: modules/checklists/pro-requirements.php:194
 msgid "Select some products for \"Cross-sells\""
 msgstr "Pumili ng ilang produkto para sa \"Cross-sells\""
 
-#: modules/checklists/pro-requirements.php:195
+#: modules/checklists/pro-requirements.php:202
 msgid "Discount for the \"Sale price\""
 msgstr "Diskwento para sa \"Sale price\""
 
-#: modules/checklists/pro-requirements.php:203
+#: modules/checklists/pro-requirements.php:210
 msgid "Check the \"Downloadable\" box"
 msgstr "I-check ang kahon na \"Downloadable\""
 
-#: modules/checklists/pro-requirements.php:211
+#: modules/checklists/pro-requirements.php:218
 msgid "Product image"
 msgstr "Larawan ng produkto"
 
-#: modules/checklists/pro-requirements.php:219
+#: modules/checklists/pro-requirements.php:226
 msgid "Check the \"Manage stock?\" box"
 msgstr "I-check ang kahon na \"Manage stock?\""
 
-#: modules/checklists/pro-requirements.php:227
+#: modules/checklists/pro-requirements.php:234
 msgid "Enter a \"Regular price\""
 msgstr "Ilagay ang \"Regular price\""
 
-#: modules/checklists/pro-requirements.php:235
+#: modules/checklists/pro-requirements.php:242
 msgid "Enter a \"Sale price\""
 msgstr "Ilagay ang \"Sale price\""
 
-#: modules/checklists/pro-requirements.php:243
+#: modules/checklists/pro-requirements.php:250
 msgid "Schedule the \"Sale price\""
 msgstr "Iskedyul ang \"Sale price\""
 
-#: modules/checklists/pro-requirements.php:251
+#: modules/checklists/pro-requirements.php:258
 msgid "Enter a \"SKU\""
 msgstr "Ilagay ang \"SKU\""
 
-#: modules/checklists/pro-requirements.php:259
+#: modules/checklists/pro-requirements.php:266
 msgid "Check the \"Sold individually\" box"
 msgstr "I-check ang kahon na \"Sold individually\""
 
-#: modules/checklists/pro-requirements.php:267
+#: modules/checklists/pro-requirements.php:274
 msgid "Select some products for \"Upsells\""
 msgstr "Pumili ng ilang produkto para sa \"Upsells\""
 
-#: modules/checklists/pro-requirements.php:275
+#: modules/checklists/pro-requirements.php:282
 msgid "Check the \"Virtual\" box"
 msgstr "I-check ang kahon na \"Virtual\""
 
-#: modules/checklists/pro-requirements.php:306
+#: modules/checklists/pro-requirements.php:313
 #, php-format
 msgid "Number of Characters in %s field"
 msgstr "Bilang ng mga karakter sa %s na field"
 
-#: modules/checklists/pro-requirements.php:319
+#: modules/checklists/pro-requirements.php:326
 #, php-format
 msgid "%s is filled"
 msgstr "%s ay puno"
