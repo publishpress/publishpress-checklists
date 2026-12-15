@@ -11,6 +11,7 @@ namespace PublishPress\Checklists\Core\Requirement;
 
 use PublishPress\Checklists\Core\Factory;
 use PPCH_Checklists;
+use PublishPress\Checklists\Core\Plugin;
 
 \defined('ABSPATH') || exit;
 
@@ -282,6 +283,14 @@ class Openai_item extends Base_simple implements Interface_required
         return '<option value="' . esc_attr($value) . '" ' . $selected . '>' . esc_html($label) . '</option>';
     }
 
+    /**
+     * Runs an OpenAI task for a post. The caller must be able to edit the
+     * post. The prompt comes only from the task the administrator configured
+     * for the post type, never from the request. Each user can run a limited
+     * number of checks in each period (see check_rate_limit()).
+     *
+     * @return void
+     */
     public function handle_ajax_request() {
         
         $legacyPlugin = Factory::getLegacyPlugin();
@@ -299,20 +308,68 @@ class Openai_item extends Base_simple implements Interface_required
                 'Validation error. Kindly reload this page and try again.',
                 'publishpress-checklists'
             );
-        } elseif (empty(trim(sanitize_text_field(wp_unslash($_POST['content']))))) {
+            wp_send_json($response);
+        }
+
+        $post_id        = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+        $post           = $post_id ? get_post($post_id) : null;
+        $requirement_id = isset($_POST['requirement_id']) ? sanitize_key(wp_unslash($_POST['requirement_id'])) : '';
+
+        if (!$post || !current_user_can('edit_post', $post_id)) {
+            $response['content'] = esc_html__(
+                'You do not have permission to run this task for this post.',
+                'publishpress-checklists'
+            );
+            wp_send_json($response, 403);
+        }
+
+        $prompt_title = $this->get_configured_prompt($requirement_id, $post->post_type);
+
+        if ('' === $prompt_title) {
+            $response['content'] = esc_html__(
+                'This task is not enabled for this post type.',
+                'publishpress-checklists'
+            );
+            wp_send_json($response, 403);
+        }
+
+        /**
+         * Filters whether the current user can run OpenAI tasks for a post.
+         * The default is true for every user who can edit the post. Use this
+         * filter to require a stronger capability, because each check uses
+         * the site's OpenAI API key.
+         *
+         * @param bool    $can_run
+         * @param WP_Post $post
+         * @param string  $requirement_id
+         */
+        if (!apply_filters('publishpress_checklists_openai_user_can_run', true, $post, $requirement_id)) {
+            $response['content'] = esc_html__(
+                'You do not have permission to run this task for this post.',
+                'publishpress-checklists'
+            );
+            wp_send_json($response, 403);
+        }
+
+        if (empty(trim(sanitize_text_field(wp_unslash($_POST['content'] ?? ''))))) {
             $response['content'] = esc_html__(
                 'Post content is empty.',
                 'publishpress-checklists'
             );
         } else {
             $content     = $this->clean_up_content(wp_kses_post(wp_unslash($_POST['content'])));
-            $requirement = isset($_POST['requirement']) ? map_deep(wp_unslash($_POST['requirement']), 'sanitize_text_field') : [];
             $api_key     = !empty($legacyPlugin->settings->module->options->openai_api_key) ? $legacyPlugin->settings->module->options->openai_api_key : '';
             if (empty(trim($api_key))) {
                 $response['content'] = esc_html__(
                     'OpenAI tasks require an API Key. Please add your API Key in the Settings area.',
                     'publishpress-checklists'
                 );
+            } elseif (!$this->check_rate_limit(get_current_user_id())) {
+                $response['content'] = esc_html__(
+                    'You have run too many OpenAI checks. Please wait a few minutes and try again.',
+                    'publishpress-checklists'
+                );
+                wp_send_json($response, 429);
             } else {
                 // configure prompt
                 $prompt = "
@@ -320,7 +377,7 @@ class Openai_item extends Base_simple implements Interface_required
                 You must start your response with either 'No:' or 'Yes:' followed by your explanation.
                 Do not use any other format for the yes/no response.
 
-                Prompt: {$requirement['label']}
+                Prompt: {$prompt_title}
 
                 Content: {$content}
 
@@ -354,8 +411,10 @@ class Openai_item extends Base_simple implements Interface_required
                 ));
 
                 // Check for errors
-                if (!$http_response || is_wp_error($http_response) || $http_response == null) {
-                    $response['content'] = $http_response->get_error_message();
+                if (is_wp_error($http_response)) {
+                    $response['content'] = esc_html($http_response->get_error_message());
+                } elseif (empty($http_response)) {
+                    $response['content'] = esc_html__('An error occured.', 'publishpress-checklists');
                 } else {
                     $status_code = wp_remote_retrieve_response_code($http_response);
                     $body_data = json_decode(wp_remote_retrieve_body($http_response), true);
@@ -411,6 +470,91 @@ class Openai_item extends Base_simple implements Interface_required
     
         wp_send_json($response);
         exit;
+    }
+
+    /**
+     * Returns the prompt the administrator configured for an OpenAI task and
+     * a post type. Returns an empty string when the task is not an OpenAI
+     * task, has no prompt for the post type, or is not enabled for it.
+     *
+     * @param string $requirement_id
+     * @param string $post_type
+     *
+     * @return string
+     */
+    protected function get_configured_prompt($requirement_id, $post_type)
+    {
+        if ('' === $requirement_id || '' === (string)$post_type) {
+            return '';
+        }
+
+        $options = $this->module->options;
+
+        $openai_items = isset($options->openai_items) ? array_map('trim', (array)$options->openai_items) : [];
+
+        if (!in_array($requirement_id, $openai_items, true)) {
+            return '';
+        }
+
+        $titles = isset($options->{$requirement_id . '_title'}) ? (array)$options->{$requirement_id . '_title'} : [];
+        $rules  = isset($options->{$requirement_id . '_rule'}) ? (array)$options->{$requirement_id . '_rule'} : [];
+        $title  = isset($titles[$post_type]) ? trim((string)$titles[$post_type]) : '';
+        $rule   = isset($rules[$post_type]) ? $rules[$post_type] : '';
+
+        if ('' === $title || !in_array($rule, [Plugin::RULE_ONLY_DISPLAY, Plugin::RULE_WARNING, Plugin::RULE_BLOCK], true)) {
+            return '';
+        }
+
+        return $title;
+    }
+
+    /**
+     * Counts an OpenAI check for a user. Returns false when the user has
+     * reached the limit for the current period.
+     *
+     * @param int $user_id
+     *
+     * @return bool
+     */
+    protected function check_rate_limit($user_id)
+    {
+        /**
+         * Filters how many OpenAI checks one user can run in one period.
+         *
+         * @param int $limit
+         * @param int $user_id
+         */
+        $limit = (int)apply_filters('publishpress_checklists_openai_rate_limit', 20, $user_id);
+
+        /**
+         * Filters the length of the OpenAI rate-limit period, in seconds.
+         *
+         * @param int $period
+         * @param int $user_id
+         */
+        $period = max(1, (int)apply_filters('publishpress_checklists_openai_rate_limit_period', 10 * MINUTE_IN_SECONDS, $user_id));
+
+        if ($limit <= 0) {
+            return true;
+        }
+
+        $key   = 'ppch_openai_rate_' . (int)$user_id;
+        $now   = time();
+        $state = get_transient($key);
+
+        if (!is_array($state) || empty($state['start']) || ($now - (int)$state['start']) >= $period) {
+            $state = ['start' => $now, 'count' => 0];
+        }
+
+        if ((int)$state['count'] >= $limit) {
+            return false;
+        }
+
+        $state['count'] = (int)$state['count'] + 1;
+
+        set_transient($key, $state, max(1, $period - ($now - (int)$state['start'])));
+
+        return true;
     }
 
     /**
