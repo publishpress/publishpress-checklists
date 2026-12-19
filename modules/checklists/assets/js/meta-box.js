@@ -290,7 +290,8 @@
 
             var data = {
               action: 'pp_checklists_' + target_li.attr('data-source') + '_requirement',
-              requirement: ppChecklists.requirements[target_li.attr('data-id')],
+              requirement_id: target_li.attr('data-id'),
+              post_id: PP_Checklists.get_current_post_id(),
               content: PP_Checklists.get_editor_content(),
               nonce: ppChecklists.nonce,
             };
@@ -1502,6 +1503,19 @@
       }
 
       return invalid_links;
+    },
+
+    /**
+     * Returns the ID of the post open in the editor.
+     *
+     * @return {Number}
+     */
+    get_current_post_id: function () {
+      if (this.is_gutenberg_active() && wp.data && wp.data.select('core/editor')) {
+        return wp.data.select('core/editor').getCurrentPostId();
+      }
+
+      return parseInt($('#post_ID').val(), 10) || 0;
     },
 
     /**
