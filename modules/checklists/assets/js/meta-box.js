@@ -2226,6 +2226,27 @@
     }
   });
 
+  // ACF Taxonomy fields with "Save Terms" on call wp_set_object_terms on acf/save_post,
+  // after WordPress saves tax_input, so the ACF selection replaces the core meta box terms.
+  function getAcfTaxonomyTermIds(taxonomy) {
+    var $fields = $('.acf-taxonomy-field[data-save="1"]').filter(function () {
+      return $(this).data('taxonomy') === taxonomy && $(this).closest('.acf-clone').length === 0;
+    });
+    if ($fields.length === 0) {
+      return null;
+    }
+    var ids = [];
+    $fields
+      .find('select option:selected, input[type="checkbox"]:checked, input[type="radio"]:checked')
+      .each(function () {
+        var value = String($(this).val() || '');
+        if (value !== '' && ids.indexOf(value) === -1) {
+          ids.push(value);
+        }
+      });
+    return ids;
+  }
+
   /*----------  Hierarchical Taxonomies Number  ----------*/
   var $hierarchicalTaxElems = $('[data-type^="taxonomy_counter_hierarchical_"]');
   if ($hierarchicalTaxElems.length > 0) {
@@ -2249,11 +2270,11 @@
         var min = parseInt(config.value[0]);
         var max = parseInt(config.value[1]);
 
-        var obj;
-        if (PP_Checklists.is_gutenberg_active()) {
+        var obj = getAcfTaxonomyTermIds(taxonomy);
+        if (obj === null && PP_Checklists.is_gutenberg_active()) {
           var attr = (restBase && restBase !== '' && restBase !== 'false') ? restBase : taxonomy;
           obj = PP_Checklists.getEditor().getEditedPostAttribute(attr) || [];
-        } else {
+        } else if (obj === null) {
           obj = $('#' + taxonomy + 'checklist input:checked');
         }
         if (typeof obj === 'undefined') {
@@ -2298,10 +2319,10 @@
         var min = parseInt(config.value[0]);
         var max = parseInt(config.value[1]);
 
-        var obj;
-        if (PP_Checklists.is_gutenberg_active()) {
+        var obj = getAcfTaxonomyTermIds(taxonomy);
+        if (obj === null && PP_Checklists.is_gutenberg_active()) {
           obj = PP_Checklists.getEditor().getEditedPostAttribute(taxonomy) || [];
-        } else {
+        } else if (obj === null) {
           obj = $('#' + taxonomy + ' .tagchecklist').children('li');
         }
         if (typeof obj === 'undefined') {
