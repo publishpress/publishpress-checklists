@@ -291,12 +291,25 @@ class Openai_item extends Base_simple implements Interface_required
             'content' => __('An error occured.', 'publishpress-checklists')
         ];
 
+        $post_id = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+
         if (
             empty($_POST['nonce'])
             || !wp_verify_nonce(sanitize_key(wp_unslash($_POST['nonce'])), 'pp-checklists-requirements')
         ) {
             $response['content'] = esc_html__(
                 'Validation error. Kindly reload this page and try again.',
+                'publishpress-checklists'
+            );
+        } elseif (!$post_id || !get_post($post_id) || !current_user_can('edit_post', $post_id)) {
+            // The OpenAI call spends the site's API key; require edit access to the post being checked.
+            $response['content'] = esc_html__(
+                'You do not have permission to run this check.',
+                'publishpress-checklists'
+            );
+        } elseif ($this->openai_rate_limit_exceeded(get_current_user_id())) {
+            $response['content'] = esc_html__(
+                'Too many requests. Please wait a moment and try again.',
                 'publishpress-checklists'
             );
         } elseif (empty(trim(sanitize_text_field(wp_unslash($_POST['content']))))) {
@@ -306,9 +319,20 @@ class Openai_item extends Base_simple implements Interface_required
             );
         } else {
             $content     = $this->clean_up_content(wp_kses_post(wp_unslash($_POST['content'])));
-            $requirement = isset($_POST['requirement']) ? map_deep(wp_unslash($_POST['requirement']), 'sanitize_text_field') : [];
+
+            // Bind the prompt to the administrator-configured requirement: resolve it by id and load
+            // its stored title. A caller-supplied label is never used, so the request cannot send an
+            // arbitrary prompt to the model on the site's API key.
+            $requirement_id = isset($_POST['requirement']['id']) ? sanitize_key(wp_unslash($_POST['requirement']['id'])) : '';
+            $prompt_label   = $this->get_configured_openai_prompt($requirement_id, get_post_type($post_id));
+
             $api_key     = !empty($legacyPlugin->settings->module->options->openai_api_key) ? $legacyPlugin->settings->module->options->openai_api_key : '';
-            if (empty(trim($api_key))) {
+            if ('' === $prompt_label) {
+                $response['content'] = esc_html__(
+                    'Unknown or disabled checklist requirement.',
+                    'publishpress-checklists'
+                );
+            } elseif (empty(trim($api_key))) {
                 $response['content'] = esc_html__(
                     'OpenAI tasks require an API Key. Please add your API Key in the Settings area.',
                     'publishpress-checklists'
@@ -320,7 +344,7 @@ class Openai_item extends Base_simple implements Interface_required
                 You must start your response with either 'No:' or 'Yes:' followed by your explanation.
                 Do not use any other format for the yes/no response.
 
-                Prompt: {$requirement['label']}
+                Prompt: {$prompt_label}
 
                 Content: {$content}
 
@@ -354,8 +378,13 @@ class Openai_item extends Base_simple implements Interface_required
                 ));
 
                 // Check for errors
-                if (!$http_response || is_wp_error($http_response) || $http_response == null) {
-                    $response['content'] = $http_response->get_error_message();
+                if (is_wp_error($http_response)) {
+                    $response['content'] = esc_html($http_response->get_error_message());
+                } elseif (empty($http_response)) {
+                    $response['content'] = esc_html__(
+                        'Could not reach the OpenAI service. Please try again.',
+                        'publishpress-checklists'
+                    );
                 } else {
                     $status_code = wp_remote_retrieve_response_code($http_response);
                     $body_data = json_decode(wp_remote_retrieve_body($http_response), true);
@@ -386,7 +415,7 @@ class Openai_item extends Base_simple implements Interface_required
 
                             $response_content .= '</div>';
                             $response_content .= '<div style="display: none;" class="ppch-full-response">';
-                            $response_content .= trim(str_ireplace(
+                            $response_content .= esc_html(trim(str_ireplace(
                                 [
                                     'Yes/No: Yes',
                                     'Yes/No: No',
@@ -394,10 +423,10 @@ class Openai_item extends Base_simple implements Interface_required
                                 ],
                                 '',
                                 stripslashes($api_content)
-                            ));
+                            )));
                             $response_content .= '</div>';
                         } else {
-                            $response_content = $api_content;
+                            $response_content = esc_html($api_content);
                         }
 
                         $response['content'] = $response_content;
@@ -411,6 +440,64 @@ class Openai_item extends Base_simple implements Interface_required
     
         wp_send_json($response);
         exit;
+    }
+
+    /**
+     * Resolve the administrator-configured prompt for an OpenAI requirement, by id and post type.
+     *
+     * Only ids that are registered OpenAI items with a stored title are accepted, so a caller can
+     * never supply an arbitrary prompt.
+     *
+     * @param string $requirement_id
+     * @param string $post_type
+     *
+     * @return string Empty string when the requirement is unknown or unconfigured.
+     */
+    private function get_configured_openai_prompt($requirement_id, $post_type)
+    {
+        if ('' === $requirement_id || empty($post_type)) {
+            return '';
+        }
+
+        $options = isset($this->module->options) ? $this->module->options : null;
+        if (!$options) {
+            return '';
+        }
+
+        $openai_items = (isset($options->openai_items) && is_array($options->openai_items)) ? $options->openai_items : [];
+        if (!in_array($requirement_id, $openai_items, true)) {
+            return '';
+        }
+
+        $title_key = $requirement_id . '_title';
+        $title     = isset($options->{$title_key}[$post_type]) ? (string) $options->{$title_key}[$post_type] : '';
+
+        return trim($title);
+    }
+
+    /**
+     * Per-user rate limit for the OpenAI requirement AJAX, which spends the site's API quota.
+     *
+     * @param int $user_id
+     *
+     * @return bool True when the caller has exceeded the allowed number of requests in the window.
+     */
+    private function openai_rate_limit_exceeded($user_id)
+    {
+        $user_id = (int) $user_id;
+        if ($user_id <= 0) {
+            return true;
+        }
+
+        $key   = 'ppch_openai_rl_' . $user_id;
+        $count = (int) get_transient($key);
+        if ($count >= 30) {
+            return true;
+        }
+
+        set_transient($key, $count + 1, MINUTE_IN_SECONDS);
+
+        return false;
     }
 
     /**

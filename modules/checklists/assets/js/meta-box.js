@@ -292,6 +292,7 @@
               action: 'pp_checklists_' + target_li.attr('data-source') + '_requirement',
               requirement: ppChecklists.requirements[target_li.attr('data-id')],
               content: PP_Checklists.get_editor_content(),
+              post_id: wp.data.select('core/editor').getCurrentPostId(),
               nonce: ppChecklists.nonce,
             };
 
