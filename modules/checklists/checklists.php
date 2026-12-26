@@ -668,6 +668,27 @@ if (!class_exists('PPCH_Checklists')) {
                         $required_asterisk_color = '#c62828';
                     }
 
+                    // Validate the remaining colors before interpolating them into inline CSS.
+                    $required_complete_color = sanitize_hex_color($required_complete_color);
+                    if (empty($required_complete_color)) {
+                        $required_complete_color = '#2e7d32';
+                    }
+
+                    $required_incomplete_color = sanitize_hex_color($required_incomplete_color);
+                    if (empty($required_incomplete_color)) {
+                        $required_incomplete_color = '#c62828';
+                    }
+
+                    $recommended_complete_color = sanitize_hex_color($recommended_complete_color);
+                    if (empty($recommended_complete_color)) {
+                        $recommended_complete_color = '#2e7d32';
+                    }
+
+                    $recommended_incomplete_color = sanitize_hex_color($recommended_incomplete_color);
+                    if (empty($recommended_incomplete_color)) {
+                        $recommended_incomplete_color = '#c62828';
+                    }
+
                     $custom_css = "
                         /* Required (block) items - Complete */
                         .pp-checklists-req.pp-checklists-block.status-yes *:not(.pp-checklists-check-item):not(.requirement-button-task-wrap):not(.request-response):not(.request-response *) {
@@ -1452,10 +1473,12 @@ if (!class_exists('PPCH_Checklists')) {
                 return $id;
             }
 
+            // current_user_can('edit_post', $id) resolves to the correct per-type meta capability
+            // (edit_posts / edit_pages / edit_{cpt}s), so this gates every post type, not just
+            // post/page, before any custom-item meta is written below.
             if ((defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)
                 || !array_key_exists($post->post_type, $this->getSelectedPostTypes())
-                || ($post->post_type == 'post' && !current_user_can('edit_post', $id))
-                || ($post->post_type == 'page' && !current_user_can('edit_page', $id))
+                || !current_user_can('edit_post', $id)
             ) {
                 return $id;
             }
